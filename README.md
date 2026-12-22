@@ -17,7 +17,7 @@
 2. `exp1` 与 `exp2` 的脚本中保留了原始实验环境的绝对路径（如 `D:\...`）；运行前请按 `data/` 目录修改路径。`exp2` 的教师测试集标签文件未放入仓库，运行评分部分前请按课程要求放置。
 3. `exp3` 的数据、结果与原始报告已放入对应目录；代码中部分绝对路径请按本仓库目录调整。
 4. `exp4` 的训练数据体积较大，未随仓库上传；运行前请将 `train_x.npy`、`train_y.npy`、`test_x.npy` 放入对应 `data/` 目录，并把脚本中的 `DATA` 路径改为该目录。
-5. 最终报告与 GitHub 仓库网址、页面截图：报告第五章已预留位置；上传仓库后填入网址并替换截图占位图。
+5. 最终报告见 `report/`；GitHub 仓库：https://github.com/chenjingheihei/data-analysis-methods-experiments（Public）。
 
 ## 实验数据与结果摘要
 
