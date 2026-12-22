@@ -1,0 +1,351 @@
+{
+  "rows": {
+    "train_raw": 445,
+    "train_clean": 445,
+    "test_raw": 446,
+    "test_clean": 446
+  },
+  "missing_before": {
+    "train": {
+      "Survived": 0,
+      "Pclass": 0,
+      "Sex": 0,
+      "Age": 90,
+      "SibSp": 0,
+      "Parch": 0,
+      "Fare": 0,
+      "Cabin": 346,
+      "Embarked": 0
+    },
+    "test": {
+      "Pclass": 0,
+      "Sex": 0,
+      "Age": 97,
+      "SibSp": 0,
+      "Parch": 0,
+      "Fare": 0,
+      "Cabin": 341,
+      "Embarked": 2
+    }
+  },
+  "missing_after": {
+    "train": {
+      "Survived": 0,
+      "Pclass": 0,
+      "Sex": 0,
+      "Age": 0,
+      "SibSp": 0,
+      "Parch": 0,
+      "Fare": 0,
+      "Cabin": 346,
+      "Embarked": 0,
+      "Deck": 0
+    },
+    "test": {
+      "Pclass": 0,
+      "Sex": 0,
+      "Age": 0,
+      "SibSp": 0,
+      "Parch": 0,
+      "Fare": 0,
+      "Cabin": 341,
+      "Embarked": 0,
+      "Deck": 0
+    }
+  },
+  "nunique_before": {
+    "train": {
+      "Survived": 2,
+      "Pclass": 6,
+      "Sex": 10,
+      "Age": 75,
+      "SibSp": 8,
+      "Parch": 9,
+      "Fare": 187,
+      "Cabin": 89,
+      "Embarked": 7
+    },
+    "test": {
+      "Pclass": 7,
+      "Sex": 10,
+      "Age": 80,
+      "SibSp": 9,
+      "Parch": 9,
+      "Fare": 180,
+      "Cabin": 88,
+      "Embarked": 9
+    }
+  },
+  "nunique_after": {
+    "train": {
+      "Survived": 2,
+      "Pclass": 3,
+      "Sex": 2,
+      "Age": 75,
+      "SibSp": 7,
+      "Parch": 7,
+      "Fare": 186,
+      "Cabin": 89,
+      "Embarked": 3,
+      "Deck": 8
+    },
+    "test": {
+      "Pclass": 3,
+      "Sex": 2,
+      "Age": 79,
+      "SibSp": 7,
+      "Parch": 6,
+      "Fare": 177,
+      "Cabin": 88,
+      "Embarked": 3,
+      "Deck": 8
+    }
+  },
+  "issues": {
+    "train": {
+      "Pclass": {
+        "weird": 3,
+        "invalid": 1,
+        "missing": 0
+      },
+      "Sex": {
+        "weird": 4,
+        "invalid": 0,
+        "missing": 0
+      },
+      "Age": {
+        "weird": 0,
+        "invalid": 8,
+        "missing": 90
+      },
+      "SibSp": {
+        "weird": 0,
+        "invalid": 1,
+        "missing": 0
+      },
+      "Parch": {
+        "weird": 0,
+        "invalid": 3,
+        "missing": 0
+      },
+      "Fare": {
+        "weird": 0,
+        "invalid": 6,
+        "missing": 0
+      },
+      "Cabin": {
+        "weird": 0,
+        "invalid": 0,
+        "missing": 346
+      },
+      "Embarked": {
+        "weird": 3,
+        "invalid": 3,
+        "missing": 0
+      },
+      "Survived": {
+        "weird": 0,
+        "invalid": 0,
+        "missing": 0
+      }
+    },
+    "test": {
+      "Pclass": {
+        "weird": 5,
+        "invalid": 4,
+        "missing": 0
+      },
+      "Sex": {
+        "weird": 6,
+        "invalid": 0,
+        "missing": 0
+      },
+      "Age": {
+        "weird": 0,
+        "invalid": 7,
+        "missing": 97
+      },
+      "SibSp": {
+        "weird": 0,
+        "invalid": 2,
+        "missing": 0
+      },
+      "Parch": {
+        "weird": 0,
+        "invalid": 3,
+        "missing": 0
+      },
+      "Fare": {
+        "weird": 0,
+        "invalid": 7,
+        "missing": 0
+      },
+      "Cabin": {
+        "weird": 2,
+        "invalid": 0,
+        "missing": 341
+      },
+      "Embarked": {
+        "weird": 4,
+        "invalid": 4,
+        "missing": 2
+      }
+    }
+  },
+  "rules": {
+    "Pclass": {
+      "rule": "文字写法 First/Third 映射为 1/3；0、4 属舱位代码之外，判为非法→缺失→按 train 众数 3 填补",
+      "why": "舱位是等级变量，1/2/3 之外的取值无法与任何舱位对应；众数填补不引入虚假的中间等级"
+    },
+    "Sex": {
+      "rule": "统一小写、去空格，man/woman/M/F 等同义词归并为 male/female",
+      "why": "性别是强预测特征，别名写法必须在编码前合并，否则 one-hot 会撕裂同一类别"
+    },
+    "Age": {
+      "rule": "仅保留 (0,100] 岁；负值、999、150 判为非法→缺失；缺失按 Pclass×Sex 组内中位数填补，组内仍缺用全局中位数",
+      "why": "负年龄与 150/999 岁不可能存在；年龄缺失与舱位强相关，故按舱位×性别分组填补，比全局均值更贴近真实分布"
+    },
+    "SibSp": {
+      "rule": "仅保留 0–8；-1、20、99 判为非法→缺失→按 train 中位数 0 填补",
+      "why": "原始数据最大同胞数 8；越界值更像占位符而非真实家庭规模"
+    },
+    "Parch": {
+      "rule": "仅保留 0–6；-1、20、99 判为非法→缺失→按 train 中位数 0 填补",
+      "why": "原始数据父母/子女数最大 6；99 明显是占位符"
+    },
+    "Fare": {
+      "rule": "仅保留 [0,600]；负值与 9999 判为非法→缺失→按 Pclass 组内中位数填补；0 票价保留",
+      "why": "票价非负，512.33 为历史最高；0 在原始数据中存在（免票/随行），不应删除"
+    },
+    "Cabin": {
+      "rule": "提取首字母得到甲板层 A–G；'UNKNOWN'、'T' 等非法值→缺失→统一记为 U；多舱位取首个",
+      "why": "舱位号过细（89 个取值）无法直接编码，甲板层更能反映社会阶层；缺失本身有信息量，保留为独立类别 U 而不是删列"
+    },
+    "Embarked": {
+      "rule": "统一小写与全称(Southampton/Cherbourg/Queenstown)→S/C/Q；'X' 判为非法→缺失→按 train 众数 S 填补",
+      "why": "登船港只有三个，全称与小写是录入不一致；X 无法对应任何港口"
+    },
+    "Survived": {
+      "rule": "只允许 0/1；本数据无异常",
+      "why": "标签列，不做任何改动"
+    }
+  },
+  "fill_params": {
+    "Pclass": 3,
+    "Sex": "male",
+    "age_median": 28.0,
+    "SibSp": 0,
+    "Parch": 0,
+    "fare_median": 14.5,
+    "fare_pclass_median": {
+      "1": 55.67085,
+      "2": 13.0,
+      "3": 8.05
+    },
+    "Embarked": "S"
+  },
+  "features": [
+    {
+      "name": "Age",
+      "kind": "数值",
+      "build": "分组中位数填补后直接入模，标准化后使用",
+      "why": "生存率与年龄呈非线性关系（儿童与老人更高）"
+    },
+    {
+      "name": "Fare_log",
+      "kind": "数值",
+      "build": "log1p(Fare) 压缩长尾",
+      "why": "票价右偏严重（0–512），取对数后 KNN 的欧氏距离才不被极端值主导"
+    },
+    {
+      "name": "FamilySize",
+      "kind": "数值",
+      "build": "SibSp + Parch + 1",
+      "why": "家庭规模是已知的强特征：1 人、2–4 人、5 人以上生存率差异大"
+    },
+    {
+      "name": "IsAlone",
+      "kind": "0/1",
+      "build": "FamilySize == 1",
+      "why": "独行乘客与家庭乘客的逃生行为不同，单独给出可增强可分性"
+    },
+    {
+      "name": "FarePerPerson_log",
+      "kind": "数值",
+      "build": "log1p(Fare / FamilySize)",
+      "why": "票价是整张票的价格，按人数摊薄后更接近个人消费能力"
+    },
+    {
+      "name": "Sex_male",
+      "kind": "0/1",
+      "build": "Sex == male",
+      "why": "女性优先登救生艇，是单个信息量最大的特征"
+    },
+    {
+      "name": "Pclass_1/2/3",
+      "kind": "one-hot",
+      "build": "三个舱位各一列（全 one-hot，不丢参照）",
+      "why": "舱位是名义变量，1/2/3 的数值大小虽有等级含义，但 one-hot 让 KNN 的距离更可控"
+    },
+    {
+      "name": "Embarked_C/Q",
+      "kind": "one-hot",
+      "build": "以 S 为参照，保留 C、Q 两列",
+      "why": "登船港与舱位高度相关，保留两列可避免共线冗余"
+    },
+    {
+      "name": "HasCabin",
+      "kind": "0/1",
+      "build": "Deck != 'U'",
+      "why": "是否有舱位记录本身就是阶层/票种的代理变量"
+    },
+    {
+      "name": "Deck_ABC/DE/FG",
+      "kind": "one-hot",
+      "build": "甲板层按上/中/下三组归并，U 为参照",
+      "why": "A/B/C 为上等舱区，D/E 中等，F/G 下等；细分到单个字母会导致样本过少"
+    }
+  ],
+  "n_features": 15,
+  "feature_names": [
+    "Age",
+    "Fare_log",
+    "FamilySize",
+    "IsAlone",
+    "FarePerPerson_log",
+    "Sex_male",
+    "Pclass_1",
+    "Pclass_2",
+    "Pclass_3",
+    "Embarked_C",
+    "Embarked_Q",
+    "HasCabin",
+    "Deck_ABC",
+    "Deck_DE",
+    "Deck_FG"
+  ],
+  "scale": {
+    "features": [
+      "Age",
+      "Fare_log",
+      "FamilySize",
+      "FarePerPerson_log"
+    ],
+    "mean": [
+      28.05373,
+      2.957211,
+      1.910112,
+      2.555972
+    ],
+    "std": [
+      12.44484,
+      0.936726,
+      1.61343,
+      0.823796
+    ]
+  },
+  "label_rate": {
+    "train": 0.3842696629213483,
+    "test": 0.3834080717488789
+  }
+}

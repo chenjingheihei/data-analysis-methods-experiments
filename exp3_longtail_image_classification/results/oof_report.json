@@ -1,0 +1,30 @@
+{
+  "convnext_tiny_112": {
+    "clf": "lr1",
+    "oof_macro_f1": 0.4934433423830522
+  },
+  "densenet121_112": {
+    "clf": "lr1",
+    "oof_macro_f1": 0.5425025968422417
+  },
+  "efficientnet_b0_112": {
+    "clf": "lr10",
+    "oof_macro_f1": 0.43999205429371513
+  },
+  "mobilenet_v3_large_112": {
+    "clf": "lr100",
+    "oof_macro_f1": 0.4689082110275342
+  },
+  "resnet18_112": {
+    "clf": "lr1",
+    "oof_macro_f1": 0.4666197264362611
+  },
+  "resnet34_112": {
+    "clf": "lr10",
+    "oof_macro_f1": 0.4926205020969859
+  },
+  "resnet50_112": {
+    "clf": "lr1",
+    "oof_macro_f1": 0.4726887997815626
+  }
+}
